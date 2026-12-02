@@ -1,0 +1,64 @@
+### CommunityHub API — every endpoint, one click each.
+### VS Code: install "REST Client" (humao.rest-client) and click "Send Request".
+### Start the server first:  npm run dev   (inside backend/)
+
+@base = http://localhost:3000
+
+### Health
+GET {{base}}/api/health
+
+### List — newest first, page 1
+GET {{base}}/api/posts
+
+### List — filtered, sorted, paginated
+GET {{base}}/api/posts?author=amina&sort=popular&page=1&limit=2
+
+### One post
+GET {{base}}/api/posts/1
+
+### Create -> 201
+POST {{base}}/api/posts
+Content-Type: application/json
+
+{
+  "title": "My first API post",
+  "content": "Sent from requests.http, stored in memory.",
+  "author": "amina"
+}
+
+### Create with bad input -> 400 + details
+POST {{base}}/api/posts
+Content-Type: application/json
+
+{
+  "title": "Hi"
+}
+
+### Create with broken JSON -> 400 (error handler)
+POST {{base}}/api/posts
+Content-Type: application/json
+
+{ "title": "missing closing brace"
+
+### Update -> 200
+PUT {{base}}/api/posts/1
+Content-Type: application/json
+
+{
+  "title": "Getting Started with Node.js (updated)"
+}
+
+### Like -> 200, likes + 1
+PATCH {{base}}/api/posts/1/like
+
+### Delete -> 204, no body
+DELETE {{base}}/api/posts/2
+
+### Deleted post -> 404
+GET {{base}}/api/posts/2
+
+### Bad id -> 400
+GET {{base}}/api/posts/abc
+
+### Unknown route -> 404
+GET {{base}}/api/nothing-here
